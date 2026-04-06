@@ -1,0 +1,379 @@
+{
+  "info": {
+    "_postman_id": "57698182-70f0-4473-b09a-34613822b4cd",
+    "name": "finance",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53738829",
+    "_collection_link": "https://go.postman.co/collection/53738829-57698182-70f0-4473-b09a-34613822b4cd?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "create user (admin only)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"rita\",\r\n  \"password\": \"secret133\",\r\n  \"role\": \"admin\"\r\n}\r\n\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/users/?role=admin",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "users",
+            ""
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "admin"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "list users (admin only)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/users/?role=admin",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "users",
+            ""
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "admin"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "deactivate user (admin only)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"message\": \"User alan deactivated\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/users/1/deactivate?role=admin",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "users",
+            "1",
+            "deactivate"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "admin"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create record (admin or analyst)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"amount\": 5000,\r\n  \"type\": \"income\",\r\n  \"category\": \"salary\",\r\n  \"date\": \"2026-04-05\",\r\n  \"notes\": \"Monthly salary\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/records/?role=analyst",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "records",
+            ""
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "analyst"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "list records (all rodes)",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/records/?role=viewer",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "records",
+            ""
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "viewer"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update record (admin only)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"amount\": 5200,\r\n  \"type\": \"income\",\r\n  \"category\": \"salary\",\r\n  \"date\": \"2026-04-05\",\r\n  \"notes\": \"Updated salary\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/records/1?role=admin",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "records",
+            "1"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "admin"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "dashboard summary (all roles)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/analytics/summary?role=viewer",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "analytics",
+            "summary"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "viewer"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "category totals (all roles)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/analytics/category?role=viewer",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "analytics",
+            "category"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "viewer"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "recent activity (all roles)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/analytics/recent?role=viewer",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "analytics",
+            "recent"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "viewer"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "monthly trends (all roles)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/analytics/trends?role=viewer",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "analytics",
+            "trends"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "viewer"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete record (admin only)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/records/1?role=admin",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "records",
+            "1"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "admin"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
